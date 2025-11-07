@@ -76,15 +76,25 @@
 
 **Диаграмма контейнеров (Containers)**
 
-Добавьте диаграмму.
+![Container_microservice-WarmHouse_Container_Diagram.png](Container_microservice-WarmHouse_Container_Diagram.png)
+
+[Container_microservice.puml](Container_microservice.puml)
 
 **Диаграмма компонентов (Components)**
 
-Добавьте диаграмму для каждого из выделенных микросервисов.
+![Component_microservice_webapp-WarmHouse_Web_Application_Component_Diagram.png](Component_microservice_webapp-WarmHouse_Web_Application_Component_Diagram.png)
+
+[Component_microservice_webapp.puml](Component_microservice_webapp.puml)
+
+![Component_microservice_deviceservice-WarmHouse_Device_Service_Component_Diagram.png](Component_microservice_deviceservice-WarmHouse_Device_Service_Component_Diagram.png)
+
+[Component_microservice_deviceservice.puml](Component_microservice_deviceservice.puml)
 
 **Диаграмма кода (Code)**
 
-Добавьте одну диаграмму или несколько.
+![Code_microservice-WarmHouse_Service_Layer_Code_Diagram.png](Code_microservice-WarmHouse_Service_Layer_Code_Diagram.png)
+
+[Code_microservice.puml](Code_microservice.puml)
 
 # Задание 3. Разработка ER-диаграммы
 

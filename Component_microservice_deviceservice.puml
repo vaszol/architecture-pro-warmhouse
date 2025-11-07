@@ -1,0 +1,33 @@
+@startuml
+title WarmHouse Device Service Component Diagram
+
+top to bottom direction
+
+!includeurl https://raw.githubusercontent.com/RicardoNiepel/C4-PlantUML/master/C4_Component.puml
+
+
+Container_Boundary(WarmHouse_DeviceService, "Device Service") {
+  Container(DeviceService, "Device Service", "Go", "Управление и мониторинг устройств")
+  ContainerDb(db, "База данных", "PostgreSQL", "Хранит информацию")
+}
+ContainerQueue(queue, "Message Queue", "ActiveMQ", "Шина событий")
+
+Container(DeviceService, "Device Service", "Go") {
+  Component(ScheduleController, "ScheduleController", "Обработка очереди сообщений")
+  Component(ServiceLayer, "Service Layer", "Бизнес логика")
+  Component(RepositoryLayer, "Repository Layer", "Интерфейсы доступа к данным")
+}
+
+System_Ext(sensors, "Внешний сервис", "Внешнее API для получения данных о температуре")
+System_Ext(lights, "Внешний сервис", "Внешнее API для получения данных об освещении и умных розетках")
+System_Ext(gates, "Внешний сервис", "Внешнее API для получения данных об умных замках")
+
+
+Rel(ScheduleController,ServiceLayer,"Вызов бизнес логики")
+Rel(queue,ServiceLayer,"Слушает очередь сообщений", "AMQP")
+Rel(ServiceLayer,RepositoryLayer,"Запросы к хранилищу")
+Rel(RepositoryLayer,db,"CRUD запросы", "SQL")
+Rel(ServiceLayer,sensors,"Выполняет запросы", "HTTP/API")
+Rel(ServiceLayer,gates,"Выполняет запросы", "HTTP/API")
+Rel(ServiceLayer,lights,"Выполняет запросы", "HTTP/API")
+@enduml
