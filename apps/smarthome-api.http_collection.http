@@ -52,3 +52,16 @@ GET http://localhost:8081/temperature?location=Living Room
 
 ###
 GET http://localhost:8081/temperature/2
+
+###запросы к пользовательскому микросервису "Умный утюг"
+###
+GET http://localhost:8082/health
+
+###
+POST http://localhost:8082/devices/socket/1/toggle
+
+###
+POST http://localhost:8082/devices/light/5/toggle
+
+###
+GET http://localhost:8082/devices/socket/1/status
