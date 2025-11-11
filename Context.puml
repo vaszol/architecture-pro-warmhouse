@@ -1,0 +1,20 @@
+@startuml
+title WarmHouse Context Diagram
+
+top to bottom direction
+
+!includeurl https://raw.githubusercontent.com/RicardoNiepel/C4-PlantUML/master/C4_Component.puml
+
+Person(user, "Пользователь", "Пользователь системы теплый дом")
+
+System_Boundary(warm_house, "WarmHouse сервис"){
+    System(warmhouse, "WarmHouse", "Система мониторинга и управления температурой дома")
+}
+System_Ext(api, "Внешний сервис", "Внешнее API для получения данных о температуре")
+System_Ext(db, "База данных", "хранит информацию о датчиках")
+
+Rel(user, warmhouse, "Выполняет запросы", "HTTP/API")
+Rel(warmhouse,api,"Запрос температуры", "HTTP/API")
+Rel(warmhouse,db,"CRUD запросы", "SQL")
+
+@enduml

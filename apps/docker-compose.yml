@@ -4,10 +4,64 @@ services:
   postgres:
     image: postgres:16-alpine
     container_name: smarthome-postgres
-  ## тут нужно добавить настройки
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=smarthome
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./smart_home/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - smarthome-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U temp_user -d temperature_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 
   temperature-api:
-  ## тут нужно добавить приложение
+    build: ./temperature-api
+    container_name: smarthome-temperature-api
+    restart: unless-stopped
+    ports:
+      - "8081:8081"
+    networks:
+      - smarthome-network
+    environment:
+      - PORT=8081
+      - HOST=0.0.0.0
+
+
+  activemq:
+    image: webcenter/activemq:latest
+    container_name: activemq
+    ports:
+      - "8161:8161"
+      - "61613:61613"
+      - "61616:61616"
+    networks:
+      - smarthome-network
+
+
+  smart-iron:
+    build: ./smart_iron
+    container_name: smart-iron
+    restart: unless-stopped
+    ports:
+      - "8082:8082"
+    environment:
+      - ACTIVEMQ_HOST=activemq
+      - ACTIVEMQ_PORT=61613
+      - ACTIVEMQ_USERNAME=admin
+      - ACTIVEMQ_PASSWORD=admin
+    depends_on:
+      - activemq
+    networks:
+      - smarthome-network
 
   app:
     build:

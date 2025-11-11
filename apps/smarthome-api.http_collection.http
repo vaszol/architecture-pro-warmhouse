@@ -1,0 +1,67 @@
+###
+GET http://localhost:8080/health
+
+###
+GET http://localhost:8080/api/v1/sensors
+
+###
+GET http://localhost:8080/api/v1/sensors/1
+
+###
+POST http://localhost:8080/api/v1/sensors
+Content-Type: application/json
+
+{
+  "name": "Living Room Temperature",
+  "type": "temperature",
+  "location": "Kitchen",
+  "unit": "°C"
+}
+
+###
+PUT http://localhost:8080/api/v1/sensors/2
+Content-Type: application/json
+
+{
+  "name": "Updated Living Room Temperature",
+  "type": "temperature",
+  "location": "Living Room",
+  "unit": "°C"
+}
+
+###
+PATCH http://localhost:8080/api/v1/sensors/2/value
+Content-Type: application/json
+
+{
+  "value": 22.5,
+  "status": "active"
+}
+
+###
+DELETE http://localhost:8080/api/v1/sensors/1
+
+###
+GET http://localhost:8080/api/v1/temperature/Kitchen
+
+###
+GET http://localhost:8081/health
+
+###
+GET http://localhost:8081/temperature?location=Living Room
+
+###
+GET http://localhost:8081/temperature/2
+
+###запросы к пользовательскому микросервису "Умный утюг"
+###
+GET http://localhost:8082/health
+
+###
+POST http://localhost:8082/devices/socket/1/toggle
+
+###
+POST http://localhost:8082/devices/light/5/toggle
+
+###
+GET http://localhost:8082/devices/socket/1/status

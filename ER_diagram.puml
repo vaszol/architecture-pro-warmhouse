@@ -1,0 +1,59 @@
+@startuml
+title WarmHouse Service Layer Code Diagram
+
+top to bottom direction
+
+!includeurl https://raw.githubusercontent.com/RicardoNiepel/C4-PlantUML/master/C4_Component.puml
+
+entity User {
+  +UUID <PK> id
+  --
+  +String name
+  +String <UNIQUE> email
+  +String hash_pass
+}
+
+entity House {
+  +UUID <PK> id
+  --
+  +UUID <FK> user_id
+  +String name
+  +String <UNIQUE> address
+}
+
+entity Device {
+  +UUID <PK> id
+  --
+  +UUID <FK> house_id
+  +String name
+  +UUID <FK> type_id
+  +Enum status
+  +String <UNIQUE> location
+  +String serial_number
+  +String Unit
+  +String Status
+  +Time LastUpdated
+  +Time CreatedAt
+}
+
+entity DeviceType {
+  +UUID <PK> id
+  --
+  +String type
+  +String methods
+}
+
+entity Telemetry {
+  +UUID <PK> id
+  --
+  +UUID <FK> device_id
+  +Time CreatedAt
+  +float64 Value
+}
+
+User ||--o{House : "owns"
+DeviceType ||--|| Device : "type"
+House ||--o{Device : "contains"
+Device ||--o{Telemetry : "records"
+
+@enduml
